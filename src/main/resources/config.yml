@@ -1,0 +1,40 @@
+currency:
+  name_singular: "Coin"
+  name_plural: "Coins"
+  symbol: "⛁"
+  grouping: true
+  symbol_space: false
+  decimals: false          # MUST remain false
+
+starting_balance: 100
+
+limits:
+  max_balance: 9000000000000000000
+  min_transfer: 1
+  max_transfer: 1000000
+  warn_transfer_percent: 25
+
+transfers:
+  allow_offline: true
+  fee:
+    enable: false
+    percent: 0.0                        # 0.0 .. 100.0 inclusive
+    sink_account_uuid: ""               # optional future sink (empty = none)
+
+privacy:
+  balances_private: false
+  allow_baltop_when_private: false
+
+baltop:
+  enable: true
+  page_size: 10
+  cache_seconds: 30
+
+storage:
+  type: yaml                            # future: sqlite/mysql/postgres
+  file: "balances.yml"
+
+logging:
+  transactions_csv: true
+  csv_rotate_daily: true
+  level: "INFO"

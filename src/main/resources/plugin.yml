@@ -1,0 +1,35 @@
+name: PicoEconomy
+main: dev.picoeconomy.PicoEconomyPlugin
+version: 1.1.0
+api-version: 1.20
+author: fabestuffken
+commands:
+  balance:
+    description: Show your balance or another player's
+    aliases: [bal, money]
+    usage: /balance [player]
+    permission: picoeconomy.balance
+  pay:
+    description: Pay another player
+    usage: /pay <player> <amount>
+    permission: picoeconomy.pay
+  eco:
+    description: Admin economy controls (set/give/take/reset/reload)
+    usage: /eco <set|give|take|reset|reload> ...
+    permission: picoeconomy.admin
+  payconfirm:
+    description: Confirm a large payment triggered by a warning
+    usage: /payconfirm
+    permission: picoeconomy.payconfirm
+  baltop:
+    description: Show richest players
+    usage: /baltop [page]
+    permission: picoeconomy.baltop
+permissions:
+  picoeconomy.balance:     { default: true }
+  picoeconomy.pay:         { default: true }
+  picoeconomy.baltop:      { default: true }
+  picoeconomy.payconfirm:  { default: true }
+  picoeconomy.admin:       { default: op }
+  picoeconomy.see.others:  { default: op }
+  picoeconomy.baltop.view: { default: true }
