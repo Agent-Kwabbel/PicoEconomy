@@ -46,7 +46,6 @@ public final class EcoCommand implements CommandExecutor {
         final String sub = args[0].toLowerCase();
         final String targetName = args[1];
 
-        // /eco balance <player>
         if (sub.equals("balance")) {
             OfflinePlayer target = Players.findByName(targetName);
             if (target == null || target.getUniqueId() == null) {
@@ -59,7 +58,6 @@ public final class EcoCommand implements CommandExecutor {
             return true;
         }
 
-        // All other subs require a valid player and possibly an amount
         OfflinePlayer target = Players.findByName(targetName);
         if (target == null || target.getUniqueId() == null) {
             sender.sendMessage(msg.prefixed("player_not_found", Map.of()));
@@ -115,7 +113,6 @@ public final class EcoCommand implements CommandExecutor {
                     return true;
                 }
 
-                // take
                 long before = service.getBalance(id);
                 long delta = Math.min(before, amount);
                 long after = before - delta;
@@ -134,7 +131,6 @@ public final class EcoCommand implements CommandExecutor {
     }
 
     private String usage() {
-        // Lines come from messages.yml so you can localize/change formatting
         return String.join("\n",
                 msg.prefixed("eco_usage_header", Map.of()),
                 msg.get("eco_usage_balance"),

@@ -23,7 +23,6 @@ public final class BalanceCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        // --- Self balance ---
         if (args.length == 0) {
             if (!(sender instanceof Player p)) {
                 sender.sendMessage(msg.prefixed("invalid_amount", Map.of())); // fallback for console
@@ -35,7 +34,6 @@ public final class BalanceCommand implements CommandExecutor {
             return true;
         }
 
-        // --- Check privacy mode before showing others' balances ---
         boolean privateMode = plugin.getConfig().getBoolean("privacy.balances_private", false);
         if (privateMode
                 && !sender.hasPermission("picoeconomy.see.others")
@@ -44,14 +42,12 @@ public final class BalanceCommand implements CommandExecutor {
             return true;
         }
 
-        // --- Find target player ---
         OfflinePlayer target = Players.findByName(args[0]);
         if (target == null || target.getUniqueId() == null) {
             sender.sendMessage(msg.prefixed("player_not_found", Map.of()));
             return true;
         }
 
-        // --- Send balance of target ---
         long bal = service.getBalance(target.getUniqueId());
         String name = target.getName() != null
                 ? target.getName()

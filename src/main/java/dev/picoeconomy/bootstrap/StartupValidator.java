@@ -7,7 +7,6 @@ public final class StartupValidator {
     public static void validate(FileConfiguration cfg) {
         var errors = new StringBuilder();
 
-        // No decimals allowed
         if (cfg.getBoolean(ConfigKeys.CURR_DECIMALS, false)) {
             errors.append("- currency.decimals must be false.\n");
         }

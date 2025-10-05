@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "dev.picoeconomy"
-version = "1.0.0"
+version = "0.1.0-alpha.1"
 
 java {
     toolchain {
@@ -21,7 +21,6 @@ dependencies {
 }
 
 tasks.processResources {
-    // expand plugin.yml version if you like; not required here
 }
 
 tasks.withType<JavaCompile> {

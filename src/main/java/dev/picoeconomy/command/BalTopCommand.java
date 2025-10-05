@@ -21,7 +21,6 @@ public final class BalTopCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
-        // --- Privacy enforcement ---
         boolean privateMode = plugin.getConfig().getBoolean("privacy.balances_private", false);
         boolean allowWhenPrivate = plugin.getConfig().getBoolean("privacy.allow_baltop_when_private", false);
         if (privateMode && !allowWhenPrivate
@@ -31,7 +30,6 @@ public final class BalTopCommand implements CommandExecutor {
             return true;
         }
 
-        // --- Check if baltop is enabled ---
         if (!plugin.getConfig().getBoolean("baltop.enabled", true)) {
             sender.sendMessage(msg.prefixed("baltop_disabled", Map.of()));
             return true;
@@ -46,14 +44,12 @@ public final class BalTopCommand implements CommandExecutor {
             } catch (NumberFormatException ignored) {}
         }
 
-        // --- Fetch data ---
         List<BalTopService.Entry> top = service.top(page * pageSize, cacheSec);
         if (top.isEmpty()) {
             sender.sendMessage(msg.prefixed("baltop_empty", Map.of()));
             return true;
         }
 
-        // --- Build list with formatting ---
         int start = (page - 1) * pageSize;
         int end = Math.min(start + pageSize, top.size());
         sender.sendMessage(msg.prefixed("baltop_header", Map.of("page", page)));
@@ -69,7 +65,6 @@ public final class BalTopCommand implements CommandExecutor {
             );
         }
 
-        // --- Optional footer with summary ---
         int totalPages = (int) Math.ceil(top.size() / (double) pageSize);
         if (totalPages > 1) {
             sender.sendMessage("§7Page §e" + page + "§7 / §e" + totalPages);

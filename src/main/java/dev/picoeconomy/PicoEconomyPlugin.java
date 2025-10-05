@@ -40,7 +40,6 @@ public final class PicoEconomyPlugin extends JavaPlugin implements Listener {
 
         this.messages = new MessageBundle(this, "messages.yml");
 
-        // 1) Strict config validation
         try {
             StartupValidator.validate(getConfig());
         } catch (IllegalStateException ex) {
@@ -49,10 +48,8 @@ public final class PicoEconomyPlugin extends JavaPlugin implements Listener {
             return;
         }
 
-        // 2) Read essentials
         this.startingBalance = getConfig().getLong("starting_balance", 100L);
 
-        // 3) Load YAML storage (for now)
         this.balancesFile = new File(getDataFolder(), getConfig().getString("storage.file", "balances.yml"));
         if (!balancesFile.exists()) {
             balancesFile.getParentFile().mkdirs();
@@ -60,7 +57,6 @@ public final class PicoEconomyPlugin extends JavaPlugin implements Listener {
         this.balancesCfg = YamlConfiguration.loadConfiguration(balancesFile);
         this.balances = new BalanceService(balancesCfg, this::saveBalances);
 
-        // 4) Join listener (autocreate + name cache)
         getServer().getPluginManager().registerEvents(this, this);
 
         this.pending = new dev.picoeconomy.pay.PendingPayments();
@@ -70,7 +66,6 @@ public final class PicoEconomyPlugin extends JavaPlugin implements Listener {
 
         this.currency = new dev.picoeconomy.util.CurrencyFormat(getConfig());
 
-        // 5) Commands
         Objects.requireNonNull(getCommand("balance")).setExecutor(new BalanceCommand(this, balances, messages));
         Objects.requireNonNull(getCommand("pay")).setExecutor(new PayCommand(balances, messages, this, pending));
         Objects.requireNonNull(getCommand("eco")).setExecutor(new EcoCommand(this, balances, messages));

@@ -27,13 +27,11 @@ public final class CurrencyFormat {
         nf.setMinimumFractionDigits(0);
     }
 
-    /** e.g. ⛁12,345 (or ⛁ 12,345 if symbolSpace=true) */
     public String amount(long value) {
         String base = nf.format(value);
         return symbol + (symbolSpace ? " " : "") + base;
     }
 
-    /** "Coin" vs "Coins" for plain text contexts (not used in messages with symbol). */
     public String unitName(long value) {
         return Math.abs(value) == 1 ? nameSingular : namePlural;
     }

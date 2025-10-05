@@ -22,7 +22,6 @@ public final class MessageBundle {
         reload();
     }
 
-    /** Reloads from disk (creates if missing). */
     public void reload() {
         if (!file.exists()) {
             plugin.saveResource(file.getName(), false);
@@ -36,12 +35,10 @@ public final class MessageBundle {
         }
     }
 
-    /** Gets a message or fallback. */
     public String get(String key) {
         return cache.getOrDefault(key, ChatColor.RED + "{" + key + "}");
     }
 
-    /** Formats placeholders like {amount}, {player}, etc. */
     public String format(String key, Map<String, Object> vars) {
         String msg = get(key);
         for (var e : vars.entrySet()) {
@@ -50,7 +47,6 @@ public final class MessageBundle {
         return msg;
     }
 
-    /** Shortcut to prefix + message */
     public String prefixed(String key, Map<String, Object> vars) {
         String prefix = get("prefix");
         return prefix + format(key, vars);

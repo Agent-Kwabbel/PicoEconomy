@@ -73,14 +73,12 @@ public final class PayCommand implements CommandExecutor {
             return true;
         }
 
-        // Check receiver cap before doing anything heavy
         long targetBal = service.getBalance(target.getUniqueId());
         if (targetBal + amount > cap) {
             sender.sendMessage(msg.prefixed("pay_would_exceed_cap", Map.of()));
             return true;
         }
 
-        // Warn flow if amount >= warn% of sender balance
         long senderBal = service.getBalance(p.getUniqueId());
         if (warnPct > 0 && senderBal > 0) {
             long threshold = (senderBal * warnPct) / 100;
@@ -105,7 +103,6 @@ public final class PayCommand implements CommandExecutor {
             }
         }
 
-        // Normal immediate payment (no warning needed)
         if (!service.pay(p.getUniqueId(), target.getUniqueId(), amount)) {
             sender.sendMessage(msg.prefixed("insufficient_funds", Map.of()));
             return true;
