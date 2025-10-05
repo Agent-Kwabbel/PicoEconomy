@@ -4,7 +4,6 @@ A **lightweight**, **strict**, and **fully-configurable** Minecraft economy plug
 PicoEconomy is built with **clarity**, **integer-only safety**, and **modular extensibility** in mind — the ideal foundation for any survival or roleplay server.
 
 This plugin is NOT done in any time soon and should never be seriously used, as it has not been tested extensively or has any extensive safety features.
-And a lot of (not really planned, but wanted) features are not implemented. Basically, I was oneday tasked to build a simple economy plugin (why not use an already existing one? Idk, but it sounded like a fun task.) and made this relatively quickly. without any need for maximum safety or testing, altough I do want to implement it someday.
 
 ---
 
